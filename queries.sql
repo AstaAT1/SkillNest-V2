@@ -69,3 +69,27 @@ SELECT SUM(enrollments) , trainer FROM courses GROUP BY trainer ORDER BY SUM(enr
 
 -- display all trainer who have 3 or more courses
 SELECT COUNT(*) , trainer FROM courses WHERE status = 'published' GROUP BY trainer HAVING COUNT(*) >= 3;
+
+-- display published courses with category names
+SELECT c.title , c.status , cat.name AS category FROM courses c INNER JOIN categories cat ON c.category_id = cat.id WHERE c.status = 'published' ORDER BY c.title ASC;
+
+
+
+
+
+--  display course lessons order by position
+SELECT title , position , duration_minutes FROM lessons WHERE course_id = 1 ORDER BY lessons.position ASC;
+
+-- display course and progress of learner
+SELECT u.name , c.title , e.progress FROM enrollments e INNER JOIN users u on e.user_id = u.id INNER JOIN courses c on e.course_id = c.id WHERE u.email = 'ahmed@skillnest.com';
+
+
+-- count enrollments in every course 
+SELECT c.title , c.enrollments , COUNT(e.id)  AS total_enrollments FROM courses c LEFT JOIN enrollments e on c.id = e.course_id GROUP BY c.title ,c.enrollments , c.id;
+
+-- sum lesson duration in every course 
+SELECT c.title , sum(l.duration_minutes) AS total_duration FROM courses c LEFT JOIN lessons l on c.id = l.course_id GROUP BY c.title , c.id;
+
+
+-- display learners who have 2 or more courses
+SELECT u.name , COUNT(e.course_id) AS total_courses FROM users u INNER JOIN enrollments e on u.id = e.user_id GROUP BY u.name , u.id HAVING COUNT(e.course_id) >= 2;
